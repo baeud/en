@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Subjects - BAEUDA</title><link rel="stylesheet" href="styles.css" /></head>
+<body class="focus-page auth-pending">
+  <header class="focus-topbar"><a class="focus-brand" href="dashboard.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a><a class="small-btn" href="features.html">← All features</a></header>
+  <main class="focus-main">
+    <section class="focus-heading"><div><p class="eyebrow">Learn what interests you</p><h1>Subjects.</h1><p>Choose a game, complete it at your pace, and watch the results add up to your profile.</p></div></section>
+    <section class="focus-grid">
+      <a class="focus-card feature-card" href="quiz.html"><div class="focus-icon">⚡</div><h2>Physics</h2><p>10 physics questions at Easy, Medium, and Hard levels.</p><span class="btn brand">Start quiz →</span></a>
+      <a class="focus-card feature-card" href="math-quiz.html"><div class="focus-icon">🔢</div><h2>Mathematics</h2><p>Practice calculations, patterns, and logic to sharpen your thinking.</p><span class="btn brand">Start practice →</span></a>
+      <a class="focus-card feature-card" href="bahasa-quiz.html"><div class="focus-icon">🇮🇩</div><h2>Indonesian Language</h2><p>Practice vocabulary, grammar, and reading comprehension for junior high school students.</p><span class="btn brand">Start quiz →</span></a>
+      <a class="focus-card feature-card" href="english-quiz.html"><div class="focus-icon">🇬🇧</div><h2>English</h2><p>Practice vocabulary, grammar, and reading with junior high school level questions.</p><span class="btn brand">Start quiz →</span></a>
+    </section>
+  </main>
+  <script type="module">import { requireAuth } from './auth-guard.js'; requireAuth(() => {});</script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>

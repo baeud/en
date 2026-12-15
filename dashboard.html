@@ -1,0 +1,396 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BAEUDA Dashboard</title>
+  <link rel="shortcut icon" href="logo-removebg-preview.png" type="image/x-icon" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-pending">
+  <div class="dashboard-shell">
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark">🐻</div>
+          <div>BAEUDA</div>
+        </div>
+
+        <nav class="side-menu" aria-label="Main navigation">
+          <a class="nav-link active" href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+          <a class="nav-link" href="subjects.html"><span class="nav-icon">📘</span> Subjects</a>
+          <a class="nav-link" href="tutor.html"><span class="nav-icon">🎓</span> AI Tutor</a>
+          <a class="nav-link" href="tasks.html"><span class="nav-icon">✅</span> Tasks</a>
+          <a class="nav-link" href="tasks.html"><span class="nav-icon">🗓️</span> Daily Missions</a>
+          <a class="nav-link" href="subjects.html"><span class="nav-icon">❔</span> Quiz</a>
+          <a class="nav-link" href="progress.html"><span class="nav-icon">🏆</span> Leaderboard</a>
+          <a class="nav-link" href="progress.html"><span class="nav-icon">⭐</span> Achievement</a>
+          <a class="nav-link" href="progress.html"><span class="nav-icon">📈</span> Progress</a>
+          <a class="nav-link" href="tasks.html"><span class="nav-icon">📅</span> Study plan</a>
+          <a class="nav-link" href="tutor.html"><span class="nav-icon">💬</span> Learning help</a>
+          <a class="nav-link" href="dashboard.html#settings"><span class="nav-icon">⚙️</span> Settings</a>
+          <a class="nav-link" href="dashboard.html#profile"><span class="nav-icon">👤</span> Profile</a>
+        </nav>
+      </aside>
+      <button id="sidebar-overlay" class="sidebar-overlay" type="button" aria-label="Close menu"></button>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+          <div class="topbar-actions">
+            <button id="notification-btn" class="top-icon" type="button" aria-label="Notifications">🔔</button>
+            <a class="top-icon" href="dashboard.html#profile" aria-label="Profile settings">⚙️</a>
+            <button id="theme-btn" class="top-icon accent" type="button" aria-label="Theme">🎨</button>
+            <button id="logout-btn" class="small-btn" type="button">Log out</button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="hero">
+            <div class="hero-copy">
+              <h1>Welcome back, <span id="hero-name" class="accent">Student</span>! <span aria-hidden="true">👋</span></h1>
+              <p id="hero-text">Keep learning today and reach your weekly goal.</p>
+            </div>
+            <div class="hero-figure" aria-label="Avatar pengguna">🐻</div>
+          </div>
+
+          <section id="profile" class="card profile-card">
+            <div class="profile-header">
+              <div class="profile-user">
+                <div class="avatar-wrap">
+                  <img id="profile-avatar" src="logo.png" alt="Profile avatar" />
+                </div>
+                <div>
+                  <div class="user-name-row">
+                    <h2 id="profile-name">Student</h2>
+                    <button id="edit-name-btn" class="small-btn" type="button">Edit</button>
+                  </div>
+                  <div class="profile-meta">
+                    <span class="level-pill" data-type="level">Level 15</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="avatar-actions">
+              <label class="small-btn" for="avatar-input">Change Photo</label>
+              <input id="avatar-input" type="file" accept="image/*" hidden />
+            </div>
+
+            <div id="name-edit-area" class="name-edit" aria-live="polite">
+              <input id="name-input" type="text" maxlength="24" placeholder="Enter a new name" />
+              <button id="save-name" class="small-btn" type="button">Save</button>
+              <button id="cancel-name" class="small-btn" type="button">Cancel</button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="user-xp">0</div>
+                <div class="stat-label">XP</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-icon">🪙</div>
+                <div class="stat-value" id="user-coins">0</div>
+                <div class="stat-label">Coins</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="user-streak">0</div>
+                <div class="stat-label">Streak</div>
+              </div>
+            </div>
+
+            <div class="progress-panel">
+              <div class="progress-head">
+                <span>Progress to Level 2</span>
+                <strong id="progress-percent">0%</strong>
+              </div>
+              <div class="progress-bar"><span id="progress-bar"></span></div>
+              <div class="caption">100 XP to reach the next level.</div>
+            </div>
+          </section>
+
+          <section class="quote-card card">
+            <div class="quote-content">
+              <div class="quote-mark">💡</div>
+              <div>
+                <div>"Learning is a lifelong journey, not a final destination. Every day is a new opportunity to grow!"</div>
+              </div>
+            </div>
+            <div class="quote-credit">— Jane Goodall</div>
+          </section>
+
+          <section class="quick-summary">
+            <div class="summary-item">
+              <div>
+                <div class="label">Today's Progress</div>
+                <div class="value">No activity yet</div>
+              </div>
+              <div class="icon">📘</div>
+            </div>
+            <div class="summary-item">
+              <div>
+                <div class="label">Weekly Goal</div>
+                <div class="value">0 days / 7 days</div>
+              </div>
+              <div class="icon">🎯</div>
+            </div>
+            <div class="summary-item">
+              <div>
+                <div class="label">Study Time</div>
+                <div class="value">0 minutes</div>
+              </div>
+              <div class="icon">⏱️</div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { recordDailyActivity } from './profile-activity.js';
+
+    const STORAGE_KEY = localStorage.getItem('baeudaActiveProfileKey') || 'baeudaProfile';
+    const defaultProfile = {
+      username: 'Student',
+      displayName: 'Student',
+      avatar: 'logo.png',
+      xp: 0,
+      coins: 0,
+      streak: 0,
+      level: 1,
+      lastQuestDate: '',
+      progress: 0,
+      stats: [
+        { label: 'Games played', value: 0 },
+        { label: 'Challenges completed', value: 0 },
+        { label: 'XP earned', value: 0 }
+      ]
+    };
+
+    const heroName = document.getElementById('hero-name');
+    const profileName = document.getElementById('profile-name');
+    const avatar = document.getElementById('profile-avatar');
+    const avatarInput = document.getElementById('avatar-input');
+    const editBtn = document.getElementById('edit-name-btn');
+    const nameEditArea = document.getElementById('name-edit-area');
+    const nameInput = document.getElementById('name-input');
+    const saveNameBtn = document.getElementById('save-name');
+    const cancelNameBtn = document.getElementById('cancel-name');
+    const xpEl = document.getElementById('user-xp');
+    const coinsEl = document.getElementById('user-coins');
+    const streakEl = document.getElementById('user-streak');
+    const levelEl = document.querySelector('[data-type="level"]');
+    const progressBar = document.getElementById('progress-bar');
+    const progressPercent = document.getElementById('progress-percent');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+    function setSidebar(open) {
+      document.body.classList.toggle('sidebar-open', open);
+      sidebarToggle.setAttribute('aria-expanded', String(open));
+      sidebarToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    sidebarToggle.addEventListener('click', () => setSidebar(!document.body.classList.contains('sidebar-open')));
+    sidebarOverlay.addEventListener('click', () => setSidebar(false));
+    document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => setSidebar(false)));
+
+    function isSameDay(dateText) {
+      if (!dateText) return false;
+      const d = new Date(dateText);
+      const today = new Date();
+      return d.getFullYear() === today.getFullYear() &&
+        d.getMonth() === today.getMonth() &&
+        d.getDate() === today.getDate();
+    }
+
+    function loadProfile() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : null;
+      return { ...defaultProfile, ...(parsed || {}) };
+    }
+
+    function saveProfile(profile) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      window.dispatchEvent(new CustomEvent('baeuda-profile-updated', { detail: profile }));
+    }
+
+    function calculateProgress(xp) {
+      const level = Math.max(1, Math.ceil(xp / 100));
+      const currentBase = (level - 1) * 100;
+      const nextBase = level * 100;
+      const progress = Math.min(100, Math.max(0, Math.round(((xp - currentBase) / Math.max(1, nextBase - currentBase)) * 100)));
+      return { progress, level, nextBase };
+    }
+
+    function renderProfile(profile) {
+      const displayName = profile.displayName || profile.username || 'Student';
+      const displayUser = profile.username || 'Student';
+      heroName.textContent = displayUser;
+      profileName.textContent = displayName;
+      xpEl.textContent = profile.xp;
+      coinsEl.textContent = profile.coins;
+      streakEl.textContent = profile.streak;
+      levelEl.textContent = `Level ${profile.level}`;
+      avatar.src = profile.avatar || 'logo.png';
+
+      const { progress, level, nextBase } = calculateProgress(profile.xp);
+      profile.level = level;
+      profile.progress = progress;
+      progressBar.style.width = `${progress}%`;
+      progressPercent.textContent = `${progress}%`;
+      const remaining = Math.max(0, nextBase - profile.xp);
+      const caption = document.querySelector('.caption');
+      if (caption) caption.textContent = `${remaining} XP to reach the next level.`;
+    }
+
+    function completeDailyQuest() {
+      const profile = loadProfile();
+      if (isSameDay(profile.lastQuestDate)) return;
+      profile.xp += 10;
+      profile.coins += 20;
+      recordDailyActivity(profile);
+      profile.lastQuestDate = new Date().toISOString();
+      saveProfile(profile);
+      renderProfile(profile);
+    }
+
+    editBtn.addEventListener('click', () => {
+      const profile = loadProfile();
+      nameInput.value = profile.displayName || profile.username || 'Student';
+      nameEditArea.classList.add('visible');
+      nameInput.focus();
+    });
+
+    saveNameBtn.addEventListener('click', () => {
+      const value = nameInput.value.trim();
+      if (!value) return;
+      const profile = loadProfile();
+      profile.username = value;
+      profile.displayName = value;
+      saveProfile(profile);
+      renderProfile(profile);
+      nameEditArea.classList.remove('visible');
+    });
+
+    cancelNameBtn.addEventListener('click', () => {
+      nameEditArea.classList.remove('visible');
+    });
+
+    document.getElementById('notification-btn').addEventListener('click', event => {
+      event.currentTarget.textContent = '✅';
+      document.getElementById('hero-text').textContent = 'Everything is up to date. Keep learning today!';
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', event => {
+      document.body.classList.toggle('warm-mode');
+      event.currentTarget.textContent = document.body.classList.contains('warm-mode') ? '☀️' : '🎨';
+    });
+
+    avatarInput.addEventListener('change', event => {
+      const [file] = event.target.files;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.addEventListener('load', () => {
+        const profile = loadProfile();
+        profile.avatar = reader.result;
+        saveProfile(profile);
+        renderProfile(profile);
+      });
+      reader.readAsDataURL(file);
+    });
+
+    const profile = loadProfile();
+    if (!profile.level) profile.level = defaultProfile.level;
+    if (profile.progress == null) profile.progress = defaultProfile.progress;
+    saveProfile(profile);
+    renderProfile(profile);
+
+    window.BAEUDADashboard = { completeDailyQuest, loadProfile, saveProfile, renderProfile };
+  </script>
+  <script type="module">
+    import { auth, db, doc, getDoc, setDoc, onSnapshot, serverTimestamp, onAuthStateChanged, signOut } from './firebase-config.js';
+
+    let profileRef;
+    let syncingFromCloud = false;
+
+    function cleanProfile(profile, fallback = {}) {
+      const defaultStats = defaultProfile.stats;
+      const stats = Array.isArray(profile.stats) ? profile.stats : Array.isArray(fallback.stats) ? fallback.stats : defaultStats;
+      return {
+        username: profile.username || profile.displayName || 'Player',
+        displayName: profile.displayName || profile.username || 'Player',
+        email: profile.email || '',
+        avatar: profile.avatar || 'logo.png',
+        xp: Number(profile.xp || 0),
+        coins: Number(profile.coins || 0),
+        streak: Number(profile.streak || 0),
+        level: Number(profile.level || 1),
+        progress: Number(profile.progress || 0),
+        lastQuestDate: profile.lastQuestDate || '',
+        lastActivityDate: profile.lastActivityDate || fallback.lastActivityDate || '',
+        stats: defaultStats.map((stat, index) => ({
+          label: stats[index] && stats[index].label || stat.label,
+          value: Number(stats[index] && stats[index].value || 0)
+        }))
+      };
+    }
+
+    async function syncProfileToCloud(profile) {
+      if (!profileRef || syncingFromCloud) return;
+      await setDoc(profileRef, { ...cleanProfile(profile), updatedAt: serverTimestamp() }, { merge: true });
+    }
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        document.body.classList.remove('auth-pending');
+        window.location.replace('index.html');
+        return;
+      }
+      const profileKey = `baeudaProfile:${user.uid}`;
+      localStorage.setItem('baeudaActiveProfileKey', profileKey);
+      profileRef = doc(db, 'users', user.uid);
+      const cachedProfile = localStorage.getItem(profileKey);
+      if (cachedProfile) {
+        window.BAEUDADashboard.renderProfile(JSON.parse(cachedProfile));
+      }
+      const revealFallback = window.setTimeout(() => document.body.classList.remove('auth-pending'), 800);
+      onSnapshot(profileRef, async snapshot => {
+        window.clearTimeout(revealFallback);
+        if (!snapshot.exists()) {
+          const profile = cleanProfile({ username: user.displayName || user.email.split('@')[0], displayName: user.displayName || user.email.split('@')[0], email: user.email });
+          await setDoc(profileRef, { ...profile, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
+          document.body.classList.remove('auth-pending');
+          return;
+        }
+        syncingFromCloud = true;
+        const cachedProfile = localStorage.getItem(profileKey);
+        const fallbackProfile = cachedProfile ? JSON.parse(cachedProfile) : {};
+        const profile = cleanProfile(snapshot.data(), fallbackProfile);
+        localStorage.setItem(profileKey, JSON.stringify(profile));
+        window.BAEUDADashboard.renderProfile(profile);
+        syncingFromCloud = false;
+        document.body.classList.remove('auth-pending');
+      }, error => {
+        console.error('Profile sync failed:', error);
+        document.body.classList.remove('auth-pending');
+      });
+      window.addEventListener('baeuda-profile-updated', event => syncProfileToCloud(event.detail).catch(error => console.error('Profile update failed:', error)));
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async event => {
+      event.currentTarget.disabled = true;
+      try {
+        await signOut(auth);
+      } finally {
+        localStorage.removeItem('baeudaActiveProfileKey');
+        window.location.replace('index.html');
+      }
+    });
+  </script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>

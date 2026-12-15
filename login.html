@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Log in - BAEUDA</title><link rel="stylesheet" href="styles.css" /></head>
+<body class="auth-page" data-auth-mode="login">
+  <main class="auth-layout">
+    <section class="auth-story"><div><a class="landing-brand" href="index.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a><div class="landing-kicker" style="margin-top:58px;">Welcome back</div><h1>Continue your next small step.</h1><p>Log in to your learning space to continue quizzes, missions, and progress you have already started.</p></div><ul class="auth-story-list"><li><span>⚡</span> Short exercises that feel fun</li><li><span>🎯</span> Clear learning missions</li><li><span>🌱</span> Progress saved for you</li></ul></section>
+    <section class="auth-panel"><div class="auth-panel-top"><a href="index.html">← Back to BAEUDA</a><a href="register.html">Sign up</a></div><h2>Log in to your account</h2><p class="auth-panel-intro">Use your email and password to return to the dashboard.</p><form id="auth-page-form" class="auth-page-form"><label>Email<input id="auth-page-email" type="email" autocomplete="email" placeholder="name@email.com" required /></label><label>Password<span class="password-wrap"><input id="auth-page-password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 characters" required /><button class="password-toggle" type="button" data-target="auth-page-password">Show</button></span></label><button id="auth-page-reset" class="auth-reset" type="button" hidden>Forgot password?</button><button id="auth-page-submit" class="btn brand" type="submit">Log in to dashboard</button><p id="auth-page-message" class="auth-page-message" role="status"></p></form><p class="auth-switch">Don't have an account? <a href="register.html">Create a free account</a></p></section>
+  </main>
+  <script type="module" src="auth-pages.js"></script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Progress & Achievements - BAEUDA</title><link rel="stylesheet" href="styles.css" /></head>
+<body class="focus-page auth-pending">
+  <header class="focus-topbar"><a class="focus-brand" href="dashboard.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a><a class="small-btn" href="features.html">← All features</a></header>
+  <main class="focus-main">
+    <section class="focus-heading"><div><p class="eyebrow">View your journey</p><h1>Progress.</h1><p>Small improvements collected each day become something meaningful.</p></div></section>
+    <section class="focus-grid">
+      <div class="focus-card"><div class="focus-icon">⭐</div><h2>Total XP</h2><p id="progress-xp">0 XP</p></div>
+      <div class="focus-card"><div class="focus-icon">🔥</div><h2>Learning streak</h2><p id="progress-streak">0 days</p></div>
+      <div class="focus-card"><div class="focus-icon">🏅</div><h2>Current level</h2><p id="progress-level">Level 1</p></div>
+      <div class="focus-card"><div class="focus-icon">🎯</div><h2>Next target</h2><p id="progress-next">100 XP to the next level</p></div>
+    </section>
+    <section class="focus-card" style="margin-top:16px"><h2>Your achievements</h2><ul class="focus-list"><li><span>🏅</span><strong>Great Beginner</strong> Profile created</li><li><span>🎮</span><strong>Explorer</strong> Play your first mini-game</li><li><span>🔥</span><strong>Learning Rhythm</strong> Complete missions for 3 days</li></ul></section>
+  </main>
+  <script type="module">
+    import { requireAuth } from './auth-guard.js';
+    requireAuth(user => { const profile = JSON.parse(localStorage.getItem(`baeudaProfile:${user.uid}`) || '{}'); const xp = Number(profile.xp || 0); const level = Math.max(1, Math.ceil(xp / 100)); document.getElementById('progress-xp').textContent = `${xp} XP`; document.getElementById('progress-streak').textContent = `${Number(profile.streak || 0)} days`; document.getElementById('progress-level').textContent = `Level ${level}`; document.getElementById('progress-next').textContent = `${Math.max(0, level * 100 - xp)} XP to the next level`; });
+  </script>
+  <script src="mascot-popover.js" defer></script>
+</body>
++</html>

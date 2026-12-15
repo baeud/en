@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>AI Tutor - BAEUDA</title><link rel="stylesheet" href="styles.css" /></head>
+<body class="focus-page auth-pending">
+  <header class="focus-topbar"><a class="focus-brand" href="dashboard.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a><a class="small-btn" href="features.html">← All features</a></header>
+  <main class="focus-main">
+    <section class="focus-heading"><div><p class="eyebrow">Study companion</p><h1>AI Tutor.</h1><p>Type a concept or problem you are curious about. Start with one small question.</p></div></section>
+    <section class="focus-card focus-tutor"><div class="focus-icon">🎓</div><h2>What would you like to understand?</h2><p>Ask about a lesson concept or enter a calculation. An answer will appear immediately.</p><form class="focus-form" id="tutor-form"><input id="tutor-question" placeholder="Example: Why do objects fall to Earth?" aria-label="Enter a study question" required /><button class="btn brand" type="submit">Ask tutor</button></form><div id="tutor-answer" class="focus-answer" aria-live="polite" role="status">Hi! Ask about gravity, fractions, photosynthesis, energy, or a simple calculation.</div>
+      <details class="focus-tutorial" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">How to use the AI Tutor</summary><ol><li>Type a question or calculation in the field above.</li><li>Press <strong>Ask tutor</strong> or Enter.</li><li>Read the answer that appears. Add details about the subject or confusing part if needed.</li></ol><p>Try: "Explain photosynthesis", "What is a fraction?", or "12 divided by 3".</p></details>
+    </section>
+    <section class="focus-grid" style="margin-top:16px"><div class="focus-card"><h2>Question tips</h2><ul class="focus-list"><li><span>1</span> Name the topic you do not understand.</li><li><span>2</span> Add example numbers if available.</li><li><span>3</span> Ask for a step-by-step explanation.</li></ul></div><div class="focus-card"><h2>Popular topics</h2><ul class="focus-list"><li><span>⚡</span> Energy and force</li><li><span>🔢</span> Fractions and algebra</li><li><span>🌱</span> Learning habits</li></ul></div></section>
+  </main>
+  <script type="module">
+    import { requireAuth } from './auth-guard.js';
+
+    function answerQuestion(question) {
+      const normalized = question.toLowerCase();
+      const mathQuestion = normalized
+        .replace(/\b(ditambah|tambah)\b/g, '+')
+        .replace(/\b(dikurangi|kurang)\b/g, '-')
+        .replace(/\b(dikali|kali)\b/g, '*')
+        .replace(/\b(dibagi|bagi)\b/g, '/');
+      const calculation = mathQuestion.match(/(-?\d+(?:[.,]\d+)?)\s*([+\-−×x*/])\s*(-?\d+(?:[.,]\d+)?)/i);
+
+      if (calculation) {
+        const first = Number(calculation[1].replace(',', '.'));
+        const second = Number(calculation[3].replace(',', '.'));
+        const operator = calculation[2];
+        const operations = { '+': first + second, '-': first - second, '−': first - second, '*': first * second, 'x': first * second, '×': first * second, '/': first / second };
+        if ((operator === '/' && second === 0) || !Number.isFinite(operations[operator])) {
+          return 'A number cannot be divided by 0. Try another divisor.';
+        }
+        const sign = operator === '*' || operator.toLowerCase() === 'x' ? '×' : operator === '/' ? '÷' : operator;
+        return `Hasilnya ${operations[operator]}.\n${first} ${sign} ${second} = ${operations[operator]}.`;
+      }
+
+      const lessons = [
+        { keys: ['fotosintesis', 'photosynthesis'], text: 'Photosynthesis is how plants make food. Leaves use sunlight energy to turn water and carbon dioxide into sugar (food) and oxygen. Chlorophyll gives leaves their green color and helps capture light.' },
+        { keys: ['gravitasi', 'gravity'], text: 'Gravity is the attractive force between objects that have mass. Earth\'s gravity pulls us and other objects toward its surface, which is why released objects fall downward.' },
+        { keys: ['newton', 'gaya', 'force'], text: 'A force is a push or pull that can change an object\'s motion or shape. Newton\'s second law is summarized by F = m × a: force equals mass times acceleration. For example, a 2 kg object accelerated at 3 m/s² requires a 6 N force.' },
+        { keys: ['pecahan', 'fraction'], text: 'A fraction represents part of a whole. In 3/4, 3 is the numerator (the parts taken) and 4 is the denominator (the total equal parts). Before adding fractions, make their denominators equal.' },
+        { keys: ['aljabar', 'variabel', 'persamaan', 'algebra'], text: 'Algebra uses letters to represent unknown numbers. For example, in x + 3 = 8, subtract 3 from both sides, giving x = 5. Applying the same operation to both sides keeps the equation balanced.' },
+        { keys: ['energi', 'energy'], text: 'Energy is the ability to do work or cause change. It can move or change form, but it cannot be created or destroyed. For example, a light bulb converts electrical energy into light and heat.' },
+        { keys: ['siklus air', 'daur air', 'water cycle'], text: 'The water cycle has three main stages: sunlight causes water to evaporate, vapor cools and condenses into clouds, and water falls as rain. Water returns to rivers, soil, and oceans, and the cycle repeats.' },
+        { keys: ['sel', 'cell'], text: 'A cell is the basic unit of living organisms. The cell membrane controls what enters and leaves, the nucleus stores genetic information, and the cytoplasm is where many processes occur. Some organisms have one cell, while humans have many.' }
+      ];
+      const lesson = lessons.find(item => item.keys.some(key => normalized.includes(key)));
+      if (lesson) return lesson.text;
+      if (/^(hai|halo|hello|hi)[!. ]*$/.test(normalized)) return 'Hi! I am ready to help. Ask about a concept such as gravity, fractions, or photosynthesis, or send a simple calculation.';
+      return 'I could not find a specific explanation for that question. Try naming the topic more specifically, such as "explain gravity", or send a calculation like "12 divided by 3".';
+    }
+
+    requireAuth(() => {
+      document.getElementById('tutor-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const question = document.getElementById('tutor-question').value.trim();
+        if (!question) return;
+        document.getElementById('tutor-answer').textContent = answerQuestion(question);
+      });
+    });
+  </script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>

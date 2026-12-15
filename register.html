@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Sign up - BAEUDA</title><link rel="stylesheet" href="styles.css" /></head>
+<body class="auth-page" data-auth-mode="register">
+  <main class="auth-layout">
+    <section class="auth-story"><div><a class="landing-brand" href="index.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a><div class="landing-kicker" style="margin-top:58px;">Start here</div><h1>Create your learning space.</h1><p>One account to save your XP, tasks, streak, and every small achievement.</p></div><ul class="auth-story-list"><li><span>🧠</span> Choose topics you want to master</li><li><span>🎮</span> Learn through games</li><li><span>🏅</span> Celebrate every improvement</li></ul></section>
+    <section class="auth-panel"><div class="auth-panel-top"><a href="index.html">← Back to BAEUDA</a><a href="login.html">Log in</a></div><h2>Sign up for free</h2><p class="auth-panel-intro">Enter a few details. After you sign up, you will enter the dashboard as Student.</p><form id="auth-page-form" class="auth-page-form"><label>Email<input id="auth-page-email" type="email" autocomplete="email" placeholder="name@email.com" required /></label><label>Password<span class="password-wrap"><input id="auth-page-password" type="password" autocomplete="new-password" minlength="6" placeholder="Minimum 6 characters" required /><button class="password-toggle" type="button" data-target="auth-page-password">Show</button></span></label><label>Confirm password<span class="password-wrap"><input id="auth-page-confirm" type="password" autocomplete="new-password" minlength="6" placeholder="Retype your password" required /><button class="password-toggle" type="button" data-target="auth-page-confirm">Show</button></span></label><button id="auth-page-reset" class="auth-reset" type="button" hidden>Forgot password?</button><button id="auth-page-submit" class="btn brand" type="submit">Sign up & start learning</button><p id="auth-page-message" class="auth-page-message" role="status"></p></form><p class="auth-switch">Already have an account? <a href="login.html">Log in here</a></p></section>
+  </main>
+  <script type="module" src="auth-pages.js"></script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>

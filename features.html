@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Space - BAEUDA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="focus-page auth-pending">
+  <header class="focus-topbar">
+    <a class="focus-brand" href="dashboard.html"><span class="brand-mark">🐻</span><strong>BAEUDA</strong></a>
+    <a class="small-btn" href="dashboard.html">← Dashboard</a>
+  </header>
+  <main class="focus-main">
+    <section class="focus-heading"><div><p class="eyebrow">Learning control center</p><h1>Your learning space.</h1><p>Enter one area at a time to keep focused and make progress easy to see.</p></div></section>
+    <div class="overview-banner"><strong id="overview-greeting">Welcome back.</strong><span>Choose what you want to work on today.</span></div>
+    <section class="focus-grid" aria-label="Learning feature menu">
+      <a class="focus-card feature-card" href="subjects.html"><div class="focus-icon">⚡</div><h2>Subjects</h2><p>Explore Physics, Mathematics, Indonesian Language, and English.</p><span class="btn brand">Open subjects →</span></a>
+      <a class="focus-card feature-card" href="tasks.html"><div class="focus-icon">✅</div><h2>Tasks & Missions</h2><p>Solve two math questions each day and keep a steady learning rhythm.</p><span class="btn brand">Manage tasks →</span></a>
+      <a class="focus-card feature-card" href="tutor.html"><div class="focus-icon">🎓</div><h2>AI Tutor</h2><p>Enter a concept you want to understand and get a short explanation.</p><span class="btn brand">Ask the tutor →</span></a>
+      <a class="focus-card feature-card" href="progress.html"><div class="focus-icon">🌱</div><h2>Progress & Achievements</h2><p>View XP, levels, streaks, the leaderboard, and achievements.</p><span class="btn brand">View progress →</span></a>
+    </section>
+  </main>
+  <script type="module">
+    import { requireAuth } from './auth-guard.js';
+    requireAuth(user => { document.getElementById('overview-greeting').textContent = `Hai, ${user.displayName || user.email}!`; });
+  </script>
+  <script src="mascot-popover.js" defer></script>
+</body>
+</html>
